@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf8f5;
+  --foreground: #211b14;
+  --surface: #ffffff;
+  --border: #e6ded1;
+  --brand: #8a6438;
+  --brand-dark: #6e4f2a;
+  --accent: #4c7a67;
+  --danger: #b3402f;
+  --muted: #6b6152;
+}
+
+/* Manual (button-driven) dark theme — see theme-toggle.tsx. Only the
+   background/surface/border/text tokens change; --brand/--brand-dark stay
+   identical in both themes since every filled brand button already pairs
+   them with white text at a contrast ratio that doesn't depend on the page
+   background. Opt-in only (no prefers-color-scheme fallback), and scoped to
+   [data-theme] so it never affects the separate admin dashboard, which
+   never sets this attribute. */
+:root[data-theme="dark"] {
+  --background: #1c1712;
+  --foreground: #f2ece0;
+  --surface: #262019;
+  --border: #3d3628;
+  --accent: #8fc4ac;
+  --danger: #d9695a;
+  --muted: #a89b86;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Tailwind's spacing/type scale is rem-based, so bumping the root size here
+   scales the whole layout together — buttons, gaps, text — the same way
+   browser zoom would, without actually changing the browser's zoom level.
+   Desktop-only (see the ideal-app-feel note in feedback): phones already
+   read at a comfortable density at their native size. */
+@media (min-width: 768px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+/* Logical properties (start/end) make these RTL-safe without duplicate rules. */
+.rtl-flip {
+  transform: scaleX(-1);
+}

@@ -1,0 +1,225 @@
+// Kanzwan data model.
+//
+// Design notes (see also /DEPLOYMENT.md and the project brief):
+// - SAR is the fixed base currency. CurrencyRate is a singleton row storing
+//   SAR->EGP and SAR->QAR rates; there is no "SAR rate" row because it's
+//   always 1 by definition.
+// - AdminUser, AdminSettings and CurrencyRate are singleton tables. They use
+//   a fixed literal id ("singleton") instead of a generated one so the app
+//   can always look them up by a known id and never accidentally create a
+//   second row.
+// - Product/Category ids are cuids. The static default catalog (10 products,
+//   3 categories, shipped as TypeScript data, not DB rows) uses ids prefixed
+//   "default-" instead. Anywhere a static item can be referenced from the DB
+//   (LandingSectionItem.refId, OrderItem.productRefId) we store a plain
+//   string rather than a hard foreign key, since it may point at a static id
+//   that has no row to reference.
+// - OrderItem snapshots product name/price/paymentOutcome at purchase time
+//   so historical orders don't change if a product is edited later.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // Pooled (pgbouncer) connection, used at runtime.
+  url       = env("DATABASE_URL")
+  // Direct connection, used only by Migrate (DDL doesn't work well through
+  // a transaction-mode pooler).
+  directUrl = env("DIRECT_URL")
+}
+
+enum Currency {
+  SAR
+  EGP
+  QAR
+}
+
+enum PaymentOutcome {
+  SUCCEEDS
+  FAILS
+}
+
+enum StockStatus {
+  IN_STOCK
+  OUT_OF_STOCK
+}
+
+enum LandingSectionType {
+  HERO
+  CATEGORIES
+  FEATURED_PRODUCTS
+  BANNERS
+}
+
+enum LandingRefType {
+  PRODUCT
+  CATEGORY
+  BANNER
+}
+
+enum OrderStatus {
+  PAID
+  FAILED
+}
+
+enum CardNetwork {
+  VISA
+  MASTERCARD
+  OTHER
+}
+
+model AdminUser {
+  id             String    @id @default("singleton")
+  username       String    @unique
+  passwordHash   String
+  failedAttempts Int       @default(0)
+  lockedUntil    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model AdminSettings {
+  id                  String   @id @default("singleton")
+  lockoutDurationMins Int      @default(15)
+  // Total order count (PAID + FAILED) at which checkout is disabled site-wide.
+  // null = unlimited.
+  maxOrdersLimit      Int?
+  visaFeePercent       Decimal @default(5) @db.Decimal(5, 2)
+  mastercardFeePercent Decimal @default(3) @db.Decimal(5, 2)
+  // Delivery fees in SAR, by delivery zone (see src/lib/delivery.ts). Card
+  // network fees above are waived in Makkah/Madinah and Qatar regardless of
+  // these amounts.
+  deliveryFeeEgyptCairoSar    Decimal @default(4) @db.Decimal(10, 2)
+  deliveryFeeEgyptOtherSar    Decimal @default(5) @db.Decimal(10, 2)
+  deliveryFeeSaudiHaramainSar Decimal @default(0) @db.Decimal(10, 2)
+  deliveryFeeSaudiOtherSar    Decimal @default(5) @db.Decimal(10, 2)
+  deliveryFeeQatarSar         Decimal @default(5) @db.Decimal(10, 2)
+  updatedAt           DateTime @updatedAt
+}
+
+model CurrencyRate {
+  id        String   @id @default("singleton")
+  // 1 SAR = sarToEgp EGP
+  sarToEgp  Decimal  @db.Decimal(12, 6)
+  // 1 SAR = sarToQar QAR
+  sarToQar  Decimal  @db.Decimal(12, 6)
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id             String   @id @default(cuid())
+  nameAr         String
+  nameEn         String
+  bannerImageUrl String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  products Product[]
+}
+
+model Product {
+  id                String          @id @default(cuid())
+  nameAr            String
+  nameEn            String
+  descriptionAr     String
+  descriptionEn     String
+  images            String[]
+  priceBeforeSar    Decimal         @db.Decimal(10, 2)
+  priceAfterSar     Decimal?        @db.Decimal(10, 2)
+  quantity          Int             @default(0)
+  // null = auto-derive from quantity; set = admin manual override
+  stockOverride     StockStatus?
+  paymentOutcome    PaymentOutcome  @default(SUCCEEDS)
+  categoryId        String?
+  category          Category?       @relation(fields: [categoryId], references: [id])
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  orderItems OrderItem[]
+}
+
+model Banner {
+  id       String  @id @default(cuid())
+  imageUrl String
+  altAr    String
+  altEn    String
+  linkUrl  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model LandingSection {
+  id        String             @id @default(cuid())
+  type      LandingSectionType
+  visible   Boolean            @default(true)
+  order     Int                @default(0)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  items LandingSectionItem[]
+}
+
+model LandingSectionItem {
+  id               String         @id @default(cuid())
+  landingSectionId String
+  landingSection   LandingSection @relation(fields: [landingSectionId], references: [id], onDelete: Cascade)
+  refType          LandingRefType
+  // DB row cuid, a static "default-*" id, or a Banner cuid depending on refType.
+  // Not a hard FK: static ids have no row to reference.
+  refId            String
+  order            Int            @default(0)
+
+  @@index([landingSectionId])
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  reference       String      @unique
+  status          OrderStatus
+  currency        Currency
+  // Sum of line items only, before the card network fee.
+  subtotalSar     Decimal     @db.Decimal(10, 2)
+  // subtotalSar + feeAmountSar, converted to `currency`.
+  totalInCurrency Decimal     @db.Decimal(12, 2)
+  // Rate used at purchase time; null when currency is SAR (rate is always 1).
+  exchangeRate    Decimal?    @db.Decimal(12, 6)
+  cardNetwork     CardNetwork @default(OTHER)
+  // Fee % and amount applied for cardNetwork at the time of purchase
+  // (admin can change the configured rate later without altering past orders).
+  // Both are 0 when the delivery zone waives card fees (Makkah/Madinah, Qatar).
+  feePercent      Decimal     @db.Decimal(5, 2)
+  feeAmountSar    Decimal     @db.Decimal(10, 2)
+  // Snapshot of the delivery fee charged for this order's zone at purchase time.
+  deliveryFeeSar  Decimal     @db.Decimal(10, 2)
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  addressLine     String
+  city            String
+  country         String
+  failureReason   String?
+  createdAt       DateTime    @default(now())
+
+  items OrderItem[]
+}
+
+model OrderItem {
+  id             String         @id @default(cuid())
+  orderId        String
+  order          Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  // DB row cuid or a static "default-*" id.
+  productRefId   String
+  // Set only when productRefId refers to a DB-backed product.
+  productId      String?
+  product        Product?       @relation(fields: [productId], references: [id])
+  nameAr         String
+  nameEn         String
+  quantity       Int
+  unitPriceSar   Decimal        @db.Decimal(10, 2)
+  paymentOutcome PaymentOutcome
+
+  @@index([orderId])
+}
