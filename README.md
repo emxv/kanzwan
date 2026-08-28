@@ -2,34 +2,56 @@
   <img src="public/logo/kanzwan-logo-dark.png" alt="Kanzwan logo" width="280" />
 </p>
 
-# Kanzwan (كنزوان)
+<h1 align="right" dir="rtl">كنزوان (Kanzwan)</h1>
 
-منصة تجارة إلكترونية تجريبية: صفحة رئيسية، كتالوج منتجات، سلة تسوق، صفحة دفع
-ببوابة دفع وهمية، ولوحة تحكم للإدارة. صُمم المشروع لمساعدة المختبرين على
-ممارسة مهاراتهم في الاختبار والأتمتة وإظهارها.
+<div align="center">
 
-بالإضافة إلى كونه متجرًا تجريبيًا، صُمم هذا التطبيق ليكون ساحة تدريب
-على أتمتة الاختبارات باستخدام Playwright: تنوّع في مُحدِّدات العناصر
-(locators)، وأنماط تفاعل حقيقية (البحث، عوامل التصفية، السحب والإفلات، حبس
-التركيز، الحوارات الأصلية، الإطارات المضمّنة iframes، وShadow DOM)، وحالات
-غير متزامنة (async) جديرة بالتحقق منها، وكلها مدمجة ضمن تدفقات التسوق
-والإدارة الفعلية. راجع ملف
+منصة تجارة إلكترونية تجريبية تتكون من صفحة رئيسية ، كتالوج منتجات ، سلة تسوق ، صفحة دفع
+ببوابة دفع وهمية ، ولوحة تحكم للإدارة. صُمم هذا المشروع لمساعدة المختبرين على
+التطبيق وممارسة مهاراتهم في الاختبار والأتمتة بشكل عملي.
+
+بالإضافة إلى كونه متجرًا تجريبيًا ، تم إنشاء هذا المشروع بشكل أساسي ليكون ساحة تدريب
+على أتمتة الاختبارات باستخدام Playwright حيث ستجد تنوّع في مُحدِّدات العناصر
+(locators) ، وأنماط تفاعل حقيقية (البحث ، تصفية النتائج ، الإطارات المضمّنة iframes، وShadow DOM) ، وحالات
+غير متزامنة (async) لاختبارها ، وكلها متاحة لديك ضمن عملية التسوق وتصفح المنتجات
+والإدارة للموقع.
+
+راجع ملف
 [PLAYWRIGHT_TESTING_GUIDE.md](PLAYWRIGHT_TESTING_GUIDE.md) للاطلاع على
-التفاصيل الكاملة لما يمكن التدرب عليه، ومكان وجوده، وأي الأجزاء تعمل دون أي
+التفاصيل الكاملة لما يمكن التدرب عليه ، ومكان وجوده ، وأي الأجزاء تعمل دون أي
 إعداد مقابل ما يحتاج إلى وضع قاعدة بيانات فعلية (live-DB mode).
 
-A demo e-commerce platform: landing page, product catalog, cart, checkout
-with a dummy payment gateway, and an admin dashboard. Built so testers can
-practice and demonstrate their testing and automation skills.
+يمكنك أيضًا الإطلاع على قسم [Running a live database locally](#running-a-live-database-locally) للإستفادة من المشروع على جهازك الشخصي والوصول للوحة التحكم الرئيسية Admin Dashboard والإدارة الكاملة للمنتجات وطلبات العملاء ومميزات أخرى.
 
-Beyond being a demo storefront, this app is deliberately built to be a
-practice ground for Playwright test automation: locator diversity, real
-interaction patterns (search, filters, drag-and-drop, focus traps, native
-dialogs, iframes, Shadow DOM), and assertion-worthy async states are woven
-into the actual shopping and admin flows. See
-[PLAYWRIGHT_TESTING_GUIDE.md](PLAYWRIGHT_TESTING_GUIDE.md) for the full
+</div>
+
+> [!WARNING]
+> ⚠️ تنبيه: أرجو أن تستخدم «كنزوان» فيما يُرضي اللّٰه سبحانه وتعالى ، وانا ابرّأ إلى اللّٰه من كلّ استخدامٍ فيه معصية أو ما يُغضبه.
+
+<div align="center">
+
+A demo e-commerce platform made up of a landing page, product catalog, cart,
+checkout with a dummy payment gateway, and an admin dashboard. Built to help
+testers apply and practice their testing and automation skills hands-on.
+
+Beyond being a demo storefront, this project is mainly built to be a
+practice ground for test automation using Playwright, where you'll find a
+variety of element locators, real interaction patterns (search, filters,
+drag-and-drop, focus traps, native dialogs, iframes, Shadow DOM), and async
+states worth testing, all available to you within the shopping, product
+browsing, and admin flows.
+
+See [PLAYWRIGHT_TESTING_GUIDE.md](PLAYWRIGHT_TESTING_GUIDE.md) for the full
 breakdown of what to practice, where to find it, and which pieces work
 with zero setup vs. which need live-DB mode.
+
+You can also check out the
+[Running a live database locally](#running-a-live-database-locally) section
+to run the project on your own machine and get access to the full Admin
+Dashboard, with complete management of products, customer orders, and
+other features.
+
+</div>
 
 ## Table of Contents
 

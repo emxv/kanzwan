@@ -15,6 +15,16 @@ Entries are grouped under two headings:
   for the no-Docker, no-cloud-account local setup), then
   `npm run prisma:migrate && npm run db:seed`, sign in at `/admin/login`.
 
+## Index
+
+- [Works with zero setup (static frontend)](#works-with-zero-setup-static-frontend)
+  - [Locators](#locators)
+  - [Actions](#actions)
+  - [Assertion-worthy states](#assertion-worthy-states)
+  - [API testing](#api-testing)
+  - [Controlled flakiness (optional — off by default)](#controlled-flakiness-optional--off-by-default)
+- [Requires live-DB mode (Postgres + admin dashboard)](#requires-live-db-mode-postgres--admin-dashboard)
+
 ---
 
 ## Works with zero setup (static frontend)
@@ -143,6 +153,13 @@ Converter** is seeded at `quantity: 3` specifically so this is always
 discoverable (same reasoning as Smart Water Bottle's `quantity: 0` for the
 out-of-stock state). `src/app/[locale]/product/[id]/page.tsx`.
 
+**Deterministic payment outcomes** — every default product succeeds at
+checkout except **Portable USB-C Monitor** and **Magnetic Speed Cube**,
+which always decline; the outcome is a fixed `paymentOutcome` per product
+(`src/data/default-products.ts`), not based on the card number entered —
+stable, repeatable targets for testing the decline path without relying on
+the card-number simulation rules.
+
 **Toast/snackbar, auto-dismissing** — adding or removing a cart item shows
 a toast (`[data-testid="toast"]`, `role="status"`) that auto-dismisses
 after 3s, or dismisses immediately on click. `src/lib/toast-store.ts` +
@@ -255,8 +272,9 @@ robust waiting instead of `page.waitForTimeout()`:
    (`default-notepad`) always uses the randomized 200–3000ms delay on Add to
    Cart, regardless of the toggle above — a stable, repeatable target,
    documented the same way this catalog already documents its
-   always-declines-payment and always-out-of-stock products (see the
-   README's "Trying the payment simulation" section). `src/data/default-products.ts`
+   always-declines-payment and always-out-of-stock products (see
+   "Deterministic payment outcomes" above and the README's "Trying the
+   payment simulation" section). `src/data/default-products.ts`
    (`demoFlaky: true`).
 
 ---
