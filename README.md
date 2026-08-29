@@ -73,6 +73,12 @@ other features.
 (`terms` key) and [Privacy Policy](src/messages/en.json) (`privacy` key) for
 the full disclaimer, shown in-app at `/terms` and `/privacy`.
 
+## Screenshots
+
+A visual tour of the storefront in both desktop and mobile (English and
+Arabic/RTL), plus the full admin dashboard. See
+[SCREENSHOTS.md](SCREENSHOTS.md).
+
 ## Features
 
 **Storefront** (`/en`, `/ar`; full RTL in Arabic, including mirrored icons
@@ -268,3 +274,9 @@ open-source license. See [LICENSE.md](LICENSE.md) for the full terms.
 Some product/category images are third-party (Unsplash/AI-generated) and
 aren't covered by that license; see
 [THIRD_PARTY_ASSETS.md](THIRD_PARTY_ASSETS.md).
+
+---
+
+[Report bugs, share feedback and suggestions](https://github.com/emxv/kanzwan/issues)
+
+Crafted by: [عماد محمد](https://www.linkedin.com/in/emadm1/)
