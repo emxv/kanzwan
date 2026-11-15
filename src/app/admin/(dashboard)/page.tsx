@@ -30,7 +30,7 @@ export default async function AdminDashboardHome() {
       {!counts ? (
         <p className="rounded-md border border-amber-200 bg-amber-100 px-4 py-3 text-sm text-amber-900">
           Could not reach the database. Product/category/order management requires a database
-          connection to be configured and reachable — see .env.example and DEPLOYMENT.md.
+          connection to be configured and reachable — see .env.example and docs/DEPLOYMENT.md.
         </p>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

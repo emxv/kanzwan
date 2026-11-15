@@ -7,7 +7,7 @@ import { useFocusTrap } from "@/lib/use-focus-trap";
  * Shows a same-origin route inside an <iframe>, in a modal instead of a full
  * page navigation. Used by checkout's Terms/Privacy links specifically so
  * clicking them doesn't lose an in-progress checkout form — the same reason
- * real checkout flows do this. See PLAYWRIGHT_TESTING_GUIDE.md.
+ * real checkout flows do this. See docs/PLAYWRIGHT_TESTING_GUIDE.md.
  */
 export function InfoModal({
   open,

@@ -4,7 +4,7 @@
  * rather than rendered as an <img> so it always matches surrounding price
  * text color — brand, muted/strikethrough, dark theme — with no separate
  * asset per color. Path data traced from the public-domain official design
- * spec (see public/currency/riyal-sar.svg and THIRD_PARTY_ASSETS.md).
+ * spec (see public/currency/riyal-sar.svg and docs/THIRD_PARTY_ASSETS.md).
  */
 export function RiyalSymbol({ className }: { className?: string }) {
   return (

@@ -11,7 +11,7 @@ Entries are grouped under two headings:
 - **Works with zero setup** — `npm install && npm run dev`, nothing else.
 - **Requires live-DB mode** — the admin dashboard has no static fallback
   (unlike the storefront), so anything under `/admin` needs a real Postgres
-  first. Run `npm run db:local` (see the [README](README.md#running-a-live-database-locally)
+  first. Run `npm run db:local` (see the [README](../README.md#running-a-live-database-locally)
   for the no-Docker, no-cloud-account local setup), then
   `npm run prisma:migrate && npm run db:seed`, sign in at `/admin/login`.
 
@@ -284,7 +284,7 @@ robust waiting instead of `page.waitForTimeout()`:
 Everything in this section lives under `/admin`, which has **no static
 fallback at all** — signing in already requires a live database, so nothing
 here can be faked with static data. See the
-[README](README.md#running-a-live-database-locally) for `npm run db:local`.
+[README](../README.md#running-a-live-database-locally) for `npm run db:local`.
 
 **File upload** (pre-existing, worth knowing about) — product images
 (multi-file), category banner image, and landing-page promotional banner

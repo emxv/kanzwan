@@ -8,7 +8,7 @@ Copyright (c) 2026 emxv
 > Conditions for that). Some visual assets included in this repository are
 > sourced from third parties (e.g. Unsplash) or are AI-generated and are
 > governed by their own terms rather than this license; see
-> [`THIRD_PARTY_ASSETS.md`](./THIRD_PARTY_ASSETS.md) for details.
+> [`THIRD_PARTY_ASSETS.md`](./docs/THIRD_PARTY_ASSETS.md) for details.
 
 ## 0. Definitions
 

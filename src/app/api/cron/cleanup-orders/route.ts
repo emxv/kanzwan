@@ -8,7 +8,7 @@ import { deleteExpiredOrders } from "@/lib/order-retention";
  *   Authorization: Bearer <CRON_SECRET>
  * A native Netlify Scheduled Function equivalent also lives at
  * netlify/functions/cleanup-orders.ts and needs no separate scheduling setup
- * on Netlify — see DEPLOYMENT.md.
+ * on Netlify — see docs/DEPLOYMENT.md.
  */
 export async function POST(request: Request) {
   const expected = process.env.CRON_SECRET;

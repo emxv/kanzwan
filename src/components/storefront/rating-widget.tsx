@@ -12,7 +12,7 @@ const TAG_NAME = "kanzwan-rating";
  * the aggregate `aria-label` on the host element carries the real
  * accessible name, so finding an individual star needs a CSS/XPath
  * child-position selector *inside* the shadow root — a combined
- * shadow-piercing + locator-priority lesson. See PLAYWRIGHT_TESTING_GUIDE.md.
+ * shadow-piercing + locator-priority lesson. See docs/PLAYWRIGHT_TESTING_GUIDE.md.
  *
  * Defined lazily inside this function rather than as a module-scope
  * `class ... extends HTMLElement`: Next.js still evaluates this client

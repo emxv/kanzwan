@@ -1,6 +1,6 @@
 // Kanzwan data model.
 //
-// Design notes (see also /DEPLOYMENT.md and the project brief):
+// Design notes (see also /docs/DEPLOYMENT.md and the project brief):
 // - SAR is the fixed base currency. CurrencyRate is a singleton row storing
 //   SAR->EGP and SAR->QAR rates; there is no "SAR rate" row because it's
 //   always 1 by definition.

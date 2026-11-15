@@ -17,7 +17,7 @@ type SortOption = (typeof SORT_OPTIONS)[number];
  * Filter (checkbox) + sort (radio group) + "Load More" (button, simulated
  * delay) wrapper around a product grid. Page size is deliberately small so
  * "Load More" is actually exercised even against this demo's small static
- * catalog — see PLAYWRIGHT_TESTING_GUIDE.md.
+ * catalog — see docs/PLAYWRIGHT_TESTING_GUIDE.md.
  */
 export function ProductGrid({ products, rates }: { products: CatalogProduct[]; rates: CurrencyRates }) {
   const t = useTranslations("category");

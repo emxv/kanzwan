@@ -5,7 +5,7 @@ import { PrismaClient } from "@prisma/client";
  * retention window, so demo storage doesn't grow unbounded. Netlify reads
  * the `schedule` export below automatically once this file is deployed —
  * no netlify.toml entry is required for the schedule itself (see
- * DEPLOYMENT.md for the one-time setup, e.g. DATABASE_URL/DIRECT_URL env vars).
+ * docs/DEPLOYMENT.md for the one-time setup, e.g. DATABASE_URL/DIRECT_URL env vars).
  *
  * Uses its own PrismaClient (rather than importing src/lib/prisma) because
  * Netlify Functions are bundled independently from the Next.js app.

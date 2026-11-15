@@ -1,7 +1,7 @@
 # Third-Party Assets Notice
 
 This repository includes visual assets that were not originally created by
-the repository owner. These assets are **not covered by [LICENSE.md](./LICENSE.md)**:
+the repository owner. These assets are **not covered by [LICENSE.md](../LICENSE.md)**:
 they remain subject to the terms under which they were originally
 obtained, listed below.
 

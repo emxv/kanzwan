@@ -29,7 +29,7 @@ function randomDelayMs(): number {
  * Returns `baseMs` unless flaky mode is on or `forceRandom` is set (for the
  * one product that's always flaky regardless of the global toggle — see
  * default-notepad in src/data/default-products.ts), in which case it
- * returns a random 200-3000ms delay instead. See PLAYWRIGHT_TESTING_GUIDE.md's
+ * returns a random 200-3000ms delay instead. See docs/PLAYWRIGHT_TESTING_GUIDE.md's
  * "Controlled flakiness" section.
  */
 export function getDemoDelayMs(baseMs: number, options?: { forceRandom?: boolean }): number {

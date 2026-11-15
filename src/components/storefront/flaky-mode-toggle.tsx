@@ -9,7 +9,7 @@ import { useMounted } from "@/lib/use-mounted";
  * Default-OFF, localStorage-persisted toggle that randomizes the app's
  * existing artificial delays (add-to-cart, search, load-more) instead of
  * using their fixed constants — see src/lib/demo-delay.ts and
- * PLAYWRIGHT_TESTING_GUIDE.md's "Controlled flakiness" section. Local state
+ * docs/PLAYWRIGHT_TESTING_GUIDE.md's "Controlled flakiness" section. Local state
  * is synced from localStorage once, adjusted during render the first render
  * after mount (same pattern as checkout-form.tsx's prevCurrency) rather than
  * in a useEffect, to avoid both a hydration mismatch and an extra paint.

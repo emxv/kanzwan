@@ -17,7 +17,7 @@
 والإدارة للموقع.
 
 راجع ملف
-[PLAYWRIGHT_TESTING_GUIDE.md](PLAYWRIGHT_TESTING_GUIDE.md) للاطلاع على
+[PLAYWRIGHT_TESTING_GUIDE.md](docs/PLAYWRIGHT_TESTING_GUIDE.md) للاطلاع على
 التفاصيل الكاملة لما يمكن التدرب عليه ، ومكان وجوده ، وأي الأجزاء تعمل دون أي
 إعداد مقابل ما يحتاج إلى وضع قاعدة بيانات فعلية (live-DB mode).
 
@@ -41,7 +41,7 @@ drag-and-drop, focus traps, native dialogs, iframes, Shadow DOM), and async
 states worth testing, all available to you within the shopping, product
 browsing, and admin flows.
 
-See [PLAYWRIGHT_TESTING_GUIDE.md](PLAYWRIGHT_TESTING_GUIDE.md) for the full
+See [PLAYWRIGHT_TESTING_GUIDE.md](docs/PLAYWRIGHT_TESTING_GUIDE.md) for the full
 breakdown of what to practice, where to find it, and which pieces work
 with zero setup vs. which need live-DB mode.
 
@@ -56,7 +56,7 @@ other features.
 ## Table of Contents
 
 - [Disclaimer](#disclaimer)
-- [Screenshots](SCREENSHOTS.md)
+- [Screenshots](docs/SCREENSHOTS.md)
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Quick start](#quick-start)
@@ -77,7 +77,7 @@ the full disclaimer, shown in-app at `/terms` and `/privacy`.
 
 A visual tour of the storefront in both desktop and mobile (English and
 Arabic/RTL), plus the full admin dashboard. See
-[SCREENSHOTS.md](SCREENSHOTS.md).
+[SCREENSHOTS.md](docs/SCREENSHOTS.md).
 
 ## Features
 
@@ -164,7 +164,7 @@ left!" low-stock message is discoverable. **Blank Desk
 Notepad** always uses a randomized 200–3000ms Add to Cart delay
 (`demoFlaky` in the same file) regardless of the site-wide "simulate flaky
 network" footer toggle, a stable target for practicing wait strategies. See
-[PLAYWRIGHT_TESTING_GUIDE.md](PLAYWRIGHT_TESTING_GUIDE.md) for the full
+[PLAYWRIGHT_TESTING_GUIDE.md](docs/PLAYWRIGHT_TESTING_GUIDE.md) for the full
 breakdown of every pattern like this built into the app.
 
 ## Connecting a real database
@@ -186,7 +186,7 @@ order history) genuinely requires a database. To enable it:
 
 Full walkthrough (Supabase project setup as a worked example, Netlify
 deployment, environment variables, order-retention cron): see
-[DEPLOYMENT.md](DEPLOYMENT.md).
+[DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Running a live database locally
 
@@ -273,7 +273,7 @@ of people, no sexual/exploitative content), not a standard OSI-approved
 open-source license. See [LICENSE.md](LICENSE.md) for the full terms.
 Some product/category images are third-party (Unsplash/AI-generated) and
 aren't covered by that license; see
-[THIRD_PARTY_ASSETS.md](THIRD_PARTY_ASSETS.md).
+[THIRD_PARTY_ASSETS.md](docs/THIRD_PARTY_ASSETS.md).
 
 ---
 
